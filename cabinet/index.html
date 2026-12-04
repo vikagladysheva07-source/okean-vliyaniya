@@ -1499,7 +1499,7 @@ const dnum=s=>Math.round(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/
 const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 const fdate=s=>(+s.slice(8,10))+' '+MON[+s.slice(5,7)-1];
-const fdt=iso=>{if(!iso)return '';const d=new Date(iso);return d.getDate()+' '+MON[d.getMonth()].slice(0,3)+', '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const fdt=iso=>{if(!iso)return '';const d=new Date(iso);return d.getDate()+' '+MON[d.getMonth()].slice(0,3)};  // только дата, без времени
 const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const SL={todo:'К выполнению',review:'На проверке',revision:'На доработке',done:'Принято'};
 const badge=s=>`<span class="st st-${s}">${SL[s]}</span>`;
