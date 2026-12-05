@@ -136,6 +136,22 @@ footer{padding:0 0 24px;text-align:center;color:var(--muted);font-size:13px}
 .btns[hidden]{display:none}
 
 .flogo{display:block;height:26px;width:auto;margin:0 auto 10px;opacity:.9}
+
+/* Стекло вместо фиолетовых плашек: фиолетовый только в рамке и мягкой подсветке */
+.title b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--text)}
+.tile{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 60%,rgba(255,255,255,.01))}
+.tile .ic,.opt .k{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border-color:rgba(196,164,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);font-weight:600}
+.chip[aria-pressed=true],.scale button[aria-pressed=true],.opt[aria-pressed=true],.tile[aria-pressed=true]{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border-color:rgba(196,164,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 22px -6px rgba(155,111,232,.45)}
+.opt[aria-pressed=true] .k{background:rgba(255,255,255,.12);border-color:rgba(196,164,255,.65);color:#fff}
+.btn:not(.g){background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(196,164,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(155,111,232,.12),0 14px 36px -16px rgba(155,111,232,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.weak{background:rgba(255,255,255,.04);border-color:rgba(196,164,255,.3)}
+/* Подписи без моно, капса и фиолетового текста */
+.eyebrow,.title small,.kb,.press,.weak b{font-family:var(--f);text-transform:none;letter-spacing:0}
+.eyebrow{font-size:13px;color:var(--dim)}
+.title small{font-size:12px}
+.weak b{font-size:13px;color:var(--text);font-weight:600}
+.ask,.status{color:var(--dim)}
+.consent a{color:var(--text)}
 </style>
 </head>
 <body>
