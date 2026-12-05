@@ -152,6 +152,20 @@ footer{padding:0 0 24px;text-align:center;color:var(--muted);font-size:13px}
 .weak b{font-size:13px;color:var(--text);font-weight:600}
 .ask,.status{color:var(--dim)}
 .consent a{color:var(--text)}
+/* Воздух: заголовки без веса 800+, подписи не впритык */
+.qt,.qt.big{font-weight:700}
+.opt small{margin-top:6px}
+.hint{margin-top:14px}
+/* Телефон: варианты ответа столбиком, шкала в два ряда */
+@media(max-width:600px){
+  .chips{flex-direction:column;align-items:stretch;gap:10px}
+  .chip{width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:16px 20px;border-radius:16px;font-size:16px}
+  .opts{gap:10px}
+  .opt{padding:16px 18px;gap:14px}
+  .scale{grid-template-columns:repeat(6,1fr);gap:8px}
+  .scale button{height:50px;border-radius:12px;font-size:16px}
+  .anch{margin-top:16px}
+}
 </style>
 </head>
 <body>
