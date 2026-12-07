@@ -1925,13 +1925,13 @@ const fcard=f=>{const ic=ico(FIC[f.id]||(f.url?'link':'file')),cp=f.text?`<butto
 const wkLbl=w=>w>=7?'Сопровождение':'Неделя '+w;
 function fgroups(L){return `<div class="fcg" style="margin-top:14px">${L.map(fcard).join('')}</div>`}
 function fbk(n){const fl=(CM().files||[]).filter(f=>+f.w===n);if(!fl.length)return '';return `<div class="sx wk3"><div class="sxh">Материалы недели</div><div class="fcg" style="margin-top:10px">${fl.map(fcard).join('')}</div></div>`}
-const MCATS=[['prompt','Промты','Готовые инструкции для AI-партнёра','method'],['agent','Инструкции для агентов','Личные инструкции для твоих AI-агентов','bot'],['lesson','Уроки','Записи и конспекты','book'],['review','Разборы','Разборы работ и кейсов','chart']];
+const MCATS=[['prompt','Промты','Готовые инструкции для AI-партнёра','method'],['agent','Инструкции для агентов','Личные инструкции для твоих AI-агентов','bot'],['lesson','Уроки','Записи и конспекты','book'],['review','Разборы','Разборы работ и кейсов','chart'],['doc','Документы','Договор и акты','file']];
 const fcat=f=>f.cat==='info'?'lesson':(f.cat||'prompt');
 function stMatV(cat){
   const F=CM().files||[],cur=MCATS.find(c=>c[0]===cat);
   if(cur){const L=F.filter(f=>fcat(f)===cur[0]);
     return `<a class="back" href="#/lib">← Материалы</a><h1 class="t" style="margin-top:6px">${cur[1]}</h1>${L.length>6?'<input id="mq" class="fsr" type="search" placeholder="Найти материал" autocomplete="off">':''}${cur[0]==='review'?`<div class="fcg" style="margin-top:14px">${L.map(fcard).join('')}${Array.from({length:Math.max(0,7-L.length)},(_,i)=>`<div class="fcd fce"><span class="fci">${L.length+i+1}</span><b>Разбор ${L.length+i+1}</b></div>`).join('')}</div>`:L.length?fgroups(L):'<div class="sx wk3" style="margin-top:12px"><p class="sxsub">Пока пусто. Материалы появятся здесь.</p></div>'}`}
-  return `<h1 class="t">Материалы</h1><div class="mcg">${MCATS.map(c=>`<a class="sx mct" href="#/lib/${c[0]}"><span class="mci">${ico(c[3])}</span><b>${c[1]}</b></a>`).join('')}</div>`;
+  return `<h1 class="t">Материалы</h1><div class="mcg">${MCATS.filter(c=>c[0]!=='doc'||F.some(f=>fcat(f)==='doc')).map(c=>`<a class="sx mct" href="#/lib/${c[0]}"><span class="mci">${ico(c[3])}</span><b>${c[1]}</b></a>`).join('')}</div>`;
 }
 function stDocV(id){
   const f=(CM().files||[]).find(x=>x.id===id),bk='<a class="back" href="#/lib">← Материалы</a>';
